@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roma, a Cidade Eterna</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <nav id="menu" class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a href="#inicio" class="navbar-brand logo">Roma</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#links"
+        aria-controls="links" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="links">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#fotos">Fotos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#atracoes">Atrações</a></li>
+          <li class="nav-item"><a class="nav-link" href="#historia">História</a></li>
+          <li class="nav-item"><a class="nav-link" href="#comida">Gastronomia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#roteiros">Roteiros</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dicas">Dicas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#conversor">Moedas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="inicio">
+    <h1>Roma</h1>
+    <p>A Cidade Eterna: quase três mil anos de história em cada esquina.</p>
+    <a href="#atracoes" class="btn botao">Explorar atrações</a>
+  </header>
+
+  <main>
+
+    <section class="claro">
+      <div class="container">
+        <h2>Fatos rápidos</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>País</h3>
+                <p>Itália, região do Lácio</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>População</h3>
+                <p>Cerca de 2,8 milhões de habitantes</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Idioma</h3>
+                <p>Italiano</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Moeda</h3>
+                <p>Euro (€)</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Fuso horário</h3>
+                <p>4 horas à frente de Brasília (5 horas no horário de verão europeu)</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Tomadas</h3>
+                <p>Tipos F e L, 230 V</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fotos">
+      <div class="container">
+        <h2>Roma em fotos</h2>
+        <div class="carrossel">
+          <div class="slide"><img
+              src="https://dicasdaitalia.com.br/wp-content/uploads/sites/11/2019/12/coliseu-roma.jpg" alt="Coliseu">
+            <p class="legenda">Coliseu</p>
+          </div>
+          <div class="slide"><img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcjukw7dOvFrNUjp2-yXHmpsTpJ73yCOEAKSOuirKBzJQM1_PmKk8oau0&s=10"
+              alt="Fontana di Trevi">
+            <p class="legenda">Fontana di Trevi</p>
+          </div>
+          <div class="slide"><img
+              src="https://cdn-imgix.headout.com/media/images/d4a3657446b5db1d062b4a8dd6efdc38-21462-rome-a-day-tour-with-colosseum-and-vatican-museums-04.jpg"
+              alt="Panteão">
+            <p class="legenda">Panteão</p>
+          </div>
+          <div class="slide"><img
+              src="https://ensinarhistoria.com.br/s21/wp-content/uploads/2019/03/Fachada-da-bas%C3%ADlica.jpg"
+              alt="Basílica de São Pedro">
+            <p class="legenda">Basílica de São Pedro</p>
+          </div>
+          <div class="slide"><img src="https://denomades.imgix.net/destinos/roma/1505/foro-romano-monte-palatino.jpg"
+              alt="Fórum Romano">
+            <p class="legenda">Fórum Romano</p>
+          </div>
+          <button class="seta anterior" onclick="mudarSlide(-1)" aria-label="Foto anterior">&#10094;</button>
+          <button class="seta proximo" onclick="mudarSlide(1)" aria-label="Próxima foto">&#10095;</button>
+        </div>
+        <div class="pontos"></div>
+      </div>
+    </section>
+
+    <section id="atracoes" class="claro">
+      <div class="container">
+        <h2>Pontos turísticos</h2>
+        <p class="intro">Filtre por categoria e veja os lugares no mapa.</p>
+        <div id="filtros"></div>
+        <div id="mapa"></div>
+        <div id="lista" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3"></div>
+      </div>
+    </section>
+
+    <section id="historia">
+      <div class="container">
+        <h2>História e cultura</h2>
+        <div class="linha">
+          <div class="evento"><b>753 a.C.</b>
+            <p>Fundação de Roma, segundo a lenda, por Rômulo, que teria sido criado com seu irmão Remo por uma loba.</p>
+          </div>
+          <div class="evento"><b>509 a.C.</b>
+            <p>Início da República Romana.</p>
+          </div>
+          <div class="evento"><b>27 a.C.</b>
+            <p>Augusto se torna o primeiro imperador.</p>
+          </div>
+          <div class="evento"><b>80 d.C.</b>
+            <p>Inauguração do Coliseu.</p>
+          </div>
+          <div class="evento"><b>476 d.C.</b>
+            <p>Fim do Império Romano do Ocidente.</p>
+          </div>
+          <div class="evento"><b>Renascimento</b>
+            <p>Papas contratam artistas como Michelangelo e Rafael para transformar a cidade.</p>
+          </div>
+          <div class="evento"><b>1871</b>
+            <p>Roma se torna capital da Itália unificada.</p>
+          </div>
+          <div class="evento"><b>1929</b>
+            <p>Tratado de Latrão cria o Estado da Cidade do Vaticano.</p>
+          </div>
+        </div>
+        <h3>Curiosidades</h3>
+        <ul class="lista">
+          <li>Roma é chamada de Cidade das Sete Colinas e de Cidade Eterna.</li>
+          <li>Quem joga uma moeda de costas na Fontana di Trevi, por cima do ombro, diz a tradição que voltará a Roma.
+          </li>
+          <li>O Vaticano é o menor país do mundo e fica dentro de Roma.</li>
+          <li>A cúpula do Panteão, com 43 metros de diâmetro, é a maior cúpula de concreto sem armação de aço do mundo.
+          </li>
+          <li>No Largo di Torre Argentina há um santuário de gatos entre ruínas antigas.</li>
+          <li>Na cidade há centenas de fontes de água potável, os "nasoni", onde você pode encher sua garrafa.</li>
+        </ul>
+        <h3>Idioma e costumes</h3>
+        <p>Cumprimente com "Buongiorno" e agradeça com "Grazie". O café é tomado rápido, em pé no balcão. O jantar
+          começa
+          tarde, por volta das 20h. Em igrejas, cubra ombros e joelhos.</p>
+      </div>
+    </section>
+
+    <section id="comida" class="claro">
+      <div class="container">
+        <h2>Gastronomia</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Carbonara</h3>
+                <p>Massa com ovos, queijo pecorino, guanciale (bochecha de porco) e pimenta-do-reino. Sem creme de
+                  leite.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Cacio e pepe</h3>
+                <p>Massa com queijo pecorino romano e pimenta, uma receita simples e cremosa.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Amatriciana</h3>
+                <p>Molho de tomate com guanciale e pecorino.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Supplì</h3>
+                <p>Bolinho frito de arroz com molho de tomate e muçarela derretida no centro.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Pizza al taglio</h3>
+                <p>Pizza retangular vendida em fatias, pesada na hora.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Carciofi alla romana</h3>
+                <p>Alcachofras cozidas com ervas, típicas da primavera.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Gelato</h3>
+                <p>O sorvete italiano. Desconfie de montanhas de sorvete muito coloridas: as melhores gelaterias
+                  costumam
+                  guardá-lo em recipientes tampados.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Maritozzo</h3>
+                <p>Pãozinho doce recheado com chantilly, comum no café da manhã.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roteiros">
+      <div class="container">
+        <h2>Roteiros prontos</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>1 dia</h3>
+                <p>Coliseu e Fórum Romano de manhã, Panteão e Praça Navona à tarde, Fontana di Trevi à noite.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>3 dias</h3>
+                <p><b>Dia 1:</b> Roma antiga (Coliseu, Fórum).<br><b>Dia 2:</b> Vaticano e Castelo
+                  Sant'Angelo.<br><b>Dia 3:</b>
+                  Trastevere, Villa Borghese e Escadaria da Praça de Espanha.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>7 dias</h3>
+                <p>Os 3 dias acima, mais Via Ápia e catacumbas, bate-volta a Ostia Antica e Tivoli, museus com calma e
+                  dias
+                  livres para passear pelos bairros.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h3>Por perfil</h3>
+        <ul class="lista">
+          <li><b>Família:</b> Villa Borghese, gelato e Coliseu com visita guiada curta.</li>
+          <li><b>Casal:</b> Trastevere à noite, vista do Terraço do Pincio e jantar sem pressa.</li>
+          <li><b>Aventura:</b> Via Ápia de bicicleta e escalada pelas colinas.</li>
+          <li><b>Econômico:</b> igrejas e praças gratuitas, pizza al taglio e fontes de água potável.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="dicas" class="claro">
+      <div class="container">
+        <h2>Dicas de viagem</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Como chegar</h3>
+                <p>Os aeroportos são Fiumicino (FCO) e Ciampino (CIA). Do FCO, o trem Leonardo Express leva à estação
+                  Termini em
+                  cerca de 30 minutos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Como se locomover</h3>
+                <p>O centro é bom para andar a pé. Há metrô (linhas A, B e C), ônibus e bondes. Roma tem muitas ladeiras
+                  e
+                  pedras no chão: use calçado confortável.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Melhor época</h3>
+                <p>Primavera (abril e maio) e outono (setembro e outubro) têm clima agradável. O verão é muito quente e
+                  cheio. O
+                  inverno é ameno e mais barato.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Eventos</h3>
+                <p>21 de abril: aniversário de Roma. Páscoa: celebrações no Vaticano. Dezembro: presépios e luzes de
+                  Natal.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Hospedagem</h3>
+                <p>Centro Histórico (perto de tudo, mais caro), Monti (perto do Coliseu), Trastevere (vida noturna),
+                  Prati
+                  (perto do Vaticano) e Termini (prático e mais barato, mas movimentado).</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Segurança e etiqueta</h3>
+                <p>Cuidado com batedores de carteira no metrô, em Termini e nos pontos turísticos. Não é permitido
+                  sentar na
+                  Escadaria da Praça de Espanha. Gorjeta não é obrigatória, e muitos restaurantes cobram uma taxa de
+                  "coperto".
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Souvenirs</h3>
+                <p>Azeite, massas artesanais, queijo pecorino romano, café italiano e artigos de couro. Compare preços:
+                  lojas ao
+                  lado dos pontos turísticos costumam cobrar mais.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Orçamento estimado por pessoa, por dia</h3>
+        <p class="intro">Valores aproximados, sem contar passagens aéreas. Confira os preços atuais antes de viajar.</p>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Econômico</h3>
+                <p>€70 a €100</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Intermediário</h3>
+                <p>€150 a €250</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3>Confortável</h3>
+                <p>acima de €300</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Temperatura média por mês (°C)</h3>
+        <div id="clima"></div>
+
+        <h3>Frases úteis em italiano</h3>
+        <ul class="lista">
+          <li><b>Buongiorno / Buonasera:</b> bom dia / boa noite</li>
+          <li><b>Grazie / Prego:</b> obrigado / de nada</li>
+          <li><b>Quanto costa?</b> Quanto custa?</li>
+          <li><b>Dov'è...?</b> Onde fica...?</li>
+          <li><b>Il conto, per favore:</b> a conta, por favor</li>
+          <li><b>Parla portoghese?</b> O(a) senhor(a) fala português?</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="conversor">
+      <div class="container">
+        <h2>Conversor de moedas</h2>
+        <p class="intro">Taxa fixa de exemplo: 1 € = <span id="taxa"></span> R$. Confira a cotação do dia antes de
+          viajar.
+        </p>
+        <form id="formConversor" class="row g-2 conversor" novalidate>
+          <div class="col-12 col-sm-4">
+            <input type="number" class="form-control" id="valor" value="100" min="0" step="any" aria-label="Valor">
+          </div>
+          <div class="col-12 col-sm-5">
+            <select class="form-select" id="direcao" aria-label="Direção da conversão">
+              <option value="eur-brl">Euro para Real</option>
+              <option value="brl-eur">Real para Euro</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-3">
+            <button type="submit" class="btn botao w-100">Converter</button>
+          </div>
+          <p id="resultado" class="col-12" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="sobre" class="claro">
+      <div class="container">
+        <h2>Sobre o projeto</h2>
+        <p>Meu nome é <b>Esther Alany de Aguiar</b> e estou no 1º ano de Desenvolvimento de Sistemas.</p>
+        <p>Este é um projeto livre, e escolhi Roma como tema porque gosto muito de viagens e acho a cidade um lugar
+          extremamente interessante, com história, arte e comida em cada canto.</p>
+        <p>O site foi feito com HTML, CSS, JavaScript e Bootstrap, usando a biblioteca Leaflet para o mapa.</p>
+        <p><b>Fontes:</b> site oficial de turismo de Roma (turismoroma.it), Wikipédia e fotos de Unsplash, Pexels ou
+          Wikimedia Commons.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>&copy; Feito por Esther Alany de Aguiar, <span id="ano"></span></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
